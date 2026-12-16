@@ -1,12 +1,11 @@
 <div align="center">
 
-# Tumble
+<img src="docs/brand/banner.png" alt="Tumble: see your 3D files without opening them" width="860">
 
-**See your 3D files without opening them.**
 Real thumbnails in Finder, and a 3D preview on the space bar, for `.blend`, `.fbx`, `.glb` and `.gltf`.
-Free and open source.
+Free and open source. **[originels.github.io/tumble](https://originels.github.io/tumble)**
 
-<img src="docs/thumbnails.png" alt="Tumble thumbnails for glb, gltf, stl and ply files" width="820">
+<img src="docs/brand/finder.png" alt="Tumble thumbnails of a crate, a gold knot, a white knot and a pebble" width="860">
 
 </div>
 
@@ -53,6 +52,7 @@ You need macOS 13 or later and the Xcode command line tools (`xcode-select --ins
 
 ```bash
 bash scripts/build_mac.sh --install
+bash scripts/package_mac.sh          # dist/Tumble.dmg and dist/Tumble.zip
 ```
 
 This builds `Tumble.app` with its two Quick Look extensions, copies it to `/Applications` and registers it.
@@ -74,6 +74,11 @@ bash scripts/test_mac.sh                   # renders every sample and fixture
 - `mac/Sources/Core/FBXLoader.swift` reads FBX files with [ufbx](https://github.com/ufbx/ufbx),
   through the small C bridge in `mac/Vendor/fbx`.
 - `mac/Sources/Thumbnail` and `mac/Sources/Preview` are the two Quick Look extensions.
+
+## Brand
+
+The blueprint look, its colours and type are in [`docs/brand`](docs/brand/COLORS.md).
+`scripts/brand/make_brand.swift` draws the app icon, the Windows icon, the DMG window and these pictures.
 
 ## Contributing
 

@@ -1,3 +1,4 @@
 mac/build/
 .DS_Store
 *.dmg
+dist/

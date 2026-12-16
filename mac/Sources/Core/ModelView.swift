@@ -12,9 +12,9 @@ final class ModelView: NSView {
     override init(frame: NSRect) {
         super.init(frame: frame)
         wantsLayer = true
-        layer?.backgroundColor = NSColor.black.cgColor
+        layer?.backgroundColor = Brand.night.cgColor
 
-        sceneView.backgroundColor = .black
+        sceneView.backgroundColor = Brand.night
         sceneView.touched = { [weak self] in self?.spin?.removeAction(forKey: "spin") }
         sceneView.allowsCameraControl = true
         sceneView.antialiasingMode = .multisampling4X
@@ -23,7 +23,7 @@ final class ModelView: NSView {
         pictureView.isHidden = true
 
         caption.font = .monospacedSystemFont(ofSize: 11, weight: .medium)
-        caption.textColor = NSColor(white: 1, alpha: 0.55)
+        caption.textColor = Brand.haze
 
         for view in [sceneView, pictureView, caption] as [NSView] {
             view.translatesAutoresizingMaskIntoConstraints = false
@@ -60,7 +60,7 @@ final class ModelView: NSView {
             for child in scene.rootNode.childNodes { holder.addChildNode(child) }
             scene.rootNode.addChildNode(holder)
             let camera = Stage.dress(scene, aspect: max(bounds.width, 1) / max(bounds.height, 1))
-            scene.background.contents = NSColor.black
+            scene.background.contents = Brand.night
             if let box = Stage.bounds(of: holder) {
                 let center = (box.min + box.max) / 2
                 holder.simdPivot = simd_float4x4(translation: center)

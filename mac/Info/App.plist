@@ -8,6 +8,7 @@
 	<key>CFBundleName</key><string>Tumble</string>
 	<key>CFBundleDisplayName</key><string>Tumble</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleIconFile</key><string>AppIcon</string>
 	<key>CFBundleShortVersionString</key><string>__VERSION__</string>
 	<key>CFBundleVersion</key><string>__BUILD__</string>
 	<key>LSMinimumSystemVersion</key><string>13.0</string>

@@ -28,7 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                           backing: .buffered, defer: false)
         window.title = "Tumble"
         window.titlebarAppearsTransparent = true
-        window.backgroundColor = .black
+        window.backgroundColor = Brand.night
         window.appearance = NSAppearance(named: .darkAqua)
         window.contentView = content
         window.center()
@@ -72,7 +72,7 @@ final class DropView: NSView {
     override init(frame: NSRect) {
         super.init(frame: frame)
         wantsLayer = true
-        layer?.backgroundColor = NSColor.black.cgColor
+        layer?.backgroundColor = Brand.night.cgColor
         registerForDraggedTypes([.fileURL])
 
         let title = NSTextField(labelWithString: "Tumble is on")

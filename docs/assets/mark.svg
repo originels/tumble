@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Tumble">
+  <!-- A wireframe cube, its hidden edges dashed, and the arc of the "tumble" camera move. -->
+  <g fill="none" stroke="#FFD23F" stroke-width="2.2" stroke-dasharray="3 3">
+    <path d="M50 18 L50 52 M20 69 L50 52 M80 69 L50 52"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M50 18 L80 35 L80 69 L50 86 L20 69 L20 35 Z"/>
+    <path d="M20 35 L50 52 L80 35 M50 52 L50 86"/>
+  </g>
+  <path d="M 8 50 A 42 42 0 0 0 50 92" fill="none" stroke="#FFD23F" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 43 87 L 50 92 L 44 98" fill="none" stroke="#FFD23F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
