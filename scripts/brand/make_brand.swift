@@ -223,7 +223,7 @@ func banner(_ w: CGFloat, _ h: CGFloat, iconSize: CGFloat, title: CGFloat) -> NS
         let tx = left + markBox + w * 0.04
         text("Tumble", sans(title), line, x: tx, y: h / 2 - title * 0.92, kern: -title * 0.025)
         text("See your 3D files without opening them.", sans(title * 0.3, .regular), line, x: tx, y: h / 2 + title * 0.25)
-        text(".blend   .fbx   .glb   .gltf   ·   macOS · Windows soon", mono(title * 0.2), yellow, x: tx, y: h / 2 + title * 0.75)
+        text(".blend   .fbx   .glb   .gltf   ·   Mac & Windows · free", mono(title * 0.2), yellow, x: tx, y: h / 2 + title * 0.75)
     }
 }
 write(banner(1600, 520, iconSize: 300, title: 120), "docs/brand/banner.png")
