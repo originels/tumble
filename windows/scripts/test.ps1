@@ -44,9 +44,16 @@ function Note(`$text) { Add-Content -Encoding utf8 -Path '$log' -Value `$text }
 Note ("who " + (whoami) + " " + ((whoami /groups | Select-String 'Mandatory Label') -replace '\s+', ' '))
 `$dll = Join-Path `$env:LOCALAPPDATA 'Programs\Tumble\tumble_shell.dll'
 New-Item -ItemType Directory -Force (Split-Path `$dll) | Out-Null
-Copy-Item '$bin\tumble_shell.dll' `$dll
+Note "localappdata `$env:LOCALAPPDATA  dll `$dll"
+try { Copy-Item '$bin\tumble_shell.dll' `$dll -ErrorAction Stop; Note "copied `$(Test-Path `$dll)" } catch { Note "copy failed: `$_" }
 `$reg = Start-Process regsvr32.exe -ArgumentList '/s', "``"`$dll``"" -Wait -PassThru
 Note "regsvr32 `$(`$reg.ExitCode)"
+if (`$reg.ExitCode -ne 0) {
+  Add-Type -Namespace W -Name K -MemberDefinition '[DllImport("kernel32", SetLastError=true, CharSet=CharSet.Unicode)] public static extern IntPtr LoadLibraryW(string p);'
+  `$h = [W.K]::LoadLibraryW(`$dll)
+  Note "LoadLibrary `$h error `$([Runtime.InteropServices.Marshal]::GetLastWin32Error())"
+}
+Note ("registered " + (Test-Path 'HKCU:\Software\Classes\CLSID\{5F2D8A10-6B3C-4E7A-9C41-0D7E2B9A6F02}\InprocServer32'))
 foreach (`$f in Get-Content '$list') {
   `$name = Split-Path `$f -Leaf
   `$said = & '$bin\tumble.exe' explorer `$f "$out\explorer\user-`$name.png" 256 2>&1 | Out-String
