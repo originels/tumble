@@ -28,6 +28,9 @@ typedef struct tumble_fbx_model {
 
 // Returns 0 on success. On failure, `error` holds a short reason.
 int tumble_fbx_load(const char *path, uint64_t max_triangles, tumble_fbx_model *out, char *error, size_t error_size);
+// The same, from bytes already in memory (Windows reads files through a stream).
+int tumble_fbx_load_memory(const void *data, size_t size, uint64_t max_triangles, tumble_fbx_model *out,
+                           char *error, size_t error_size);
 void tumble_fbx_free(tumble_fbx_model *model);
 
 #endif

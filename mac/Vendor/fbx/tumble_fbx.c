@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <math.h>
 
 static ufbx_texture *file_texture(ufbx_texture *texture) {
     if (!texture) return NULL;
@@ -50,8 +51,9 @@ static void describe_material(const ufbx_material *m, tumble_fbx_part *part) {
     }
 }
 
-int tumble_fbx_load(const char *path, uint64_t max_triangles, tumble_fbx_model *out, char *error, size_t error_size) {
-    memset(out, 0, sizeof(*out));
+static int convert(ufbx_scene *scene, uint64_t max_triangles, tumble_fbx_model *out);
+
+static ufbx_load_opts load_options(void) {
     ufbx_load_opts opts = { 0 };
     opts.target_axes = ufbx_axes_right_handed_y_up;
     opts.target_unit_meters = 1.0f;
@@ -59,13 +61,35 @@ int tumble_fbx_load(const char *path, uint64_t max_triangles, tumble_fbx_model *
     opts.generate_missing_normals = true;
     opts.ignore_animation = true;
     opts.load_external_files = false;
+    return opts;
+}
 
+int tumble_fbx_load(const char *path, uint64_t max_triangles, tumble_fbx_model *out, char *error, size_t error_size) {
+    memset(out, 0, sizeof(*out));
+    ufbx_load_opts opts = load_options();
     ufbx_error err;
     ufbx_scene *scene = ufbx_load_file(path, &opts, &err);
     if (!scene) {
         if (error && error_size) snprintf(error, error_size, "%s", err.description.data);
         return 1;
     }
+    return convert(scene, max_triangles, out);
+}
+
+int tumble_fbx_load_memory(const void *data, size_t size, uint64_t max_triangles, tumble_fbx_model *out,
+                           char *error, size_t error_size) {
+    memset(out, 0, sizeof(*out));
+    ufbx_load_opts opts = load_options();
+    ufbx_error err;
+    ufbx_scene *scene = ufbx_load_memory(data, size, &opts, &err);
+    if (!scene) {
+        if (error && error_size) snprintf(error, error_size, "%s", err.description.data);
+        return 1;
+    }
+    return convert(scene, max_triangles, out);
+}
+
+static int convert(ufbx_scene *scene, uint64_t max_triangles, tumble_fbx_model *out) {
 
     // One part per (mesh instance, material): count them first.
     size_t part_count = 0;
@@ -127,7 +151,7 @@ int tumble_fbx_load(const char *path, uint64_t max_triangles, tumble_fbx_model *
                         ? ufbx_transform_direction(&normal_matrix, ufbx_get_vertex_vec3(&mesh->vertex_normal, index))
                         : (ufbx_vec3){ 0, 1, 0 };
                     double len = nor.x * nor.x + nor.y * nor.y + nor.z * nor.z;
-                    if (len > 0) { len = 1.0 / __builtin_sqrt(len); nor.x *= len; nor.y *= len; nor.z *= len; }
+                    if (len > 0) { len = 1.0 / sqrt(len); nor.x *= len; nor.y *= len; nor.z *= len; }
                     part->positions[v * 3 + 0] = (float)pos.x;
                     part->positions[v * 3 + 1] = (float)pos.y;
                     part->positions[v * 3 + 2] = (float)pos.z;

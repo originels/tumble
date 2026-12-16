@@ -1,0 +1,45 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    paths: ["windows/**", "mac/Vendor/**", "samples/**", "tests/**", ".github/workflows/windows.yml"]
+  pull_request:
+    paths: ["windows/**", "mac/Vendor/**", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: windows
+      - name: Build
+        working-directory: windows
+        run: cargo build --release --workspace
+      - name: Fetch a few FBX files from the ufbx test set
+        run: |
+          New-Item -ItemType Directory -Force fbx | Out-Null
+          foreach ($name in 'blender_suzanne_multimaterial_7400_binary', 'blender_293_embedded_textures_7400_binary',
+                            'maya_color_sets_7500_binary', 'maya_cube_6100_ascii', 'maya_cube_big_endian_7400_binary') {
+            Invoke-WebRequest "https://raw.githubusercontent.com/ufbx/ufbx/master/data/$name.fbx" -OutFile "fbx\$name.fbx"
+          }
+      - name: Test
+        run: windows/scripts/test.ps1 -Extra fbx
+      - name: Package
+        run: |
+          $pack = "windows/out/Tumble-windows"
+          New-Item -ItemType Directory -Force $pack | Out-Null
+          Copy-Item windows/target/release/tumble_shell.dll, windows/target/release/tumble.exe, windows/scripts/install.ps1, windows/scripts/uninstall.ps1 $pack
+          Copy-Item LICENSE "$pack/LICENSE.txt"
+          Compress-Archive -Force "$pack/*" windows/out/Tumble-windows.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tumble-windows
+          path: windows/out

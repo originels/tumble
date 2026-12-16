@@ -22,10 +22,20 @@ Tumble fixes that:
 
 ## Install
 
+### Mac
+
 1. Download `Tumble.dmg` from [Releases](../../releases) and drag **Tumble** to Applications.
 2. Open Tumble once. That's it: you can close it, Finder keeps using it.
 
 If old grey icons stay, choose **Tumble ▸ Refresh Finder thumbnails** (⌘R).
+
+### Windows 10 and 11
+
+1. Download `Tumble-windows.zip` from [Releases](../../releases) and unzip it.
+2. Right-click `install.ps1` ▸ **Run with PowerShell**. It installs for you only: no administrator rights.
+3. Open a folder of models and pick **View ▸ Large icons**.
+
+`uninstall.ps1` removes it. Explorer thumbnails cover `.blend`, `.fbx`, `.glb`, `.gltf`, `.obj`, `.stl` and `.ply`.
 
 ## Formats
 
@@ -34,7 +44,7 @@ If old grey icons stay, choose **Tumble ▸ Refresh Finder thumbnails** (⌘R).
 | `.blend` (Blender) | ✅ the picture Blender saved | ✅ that picture, large |
 | `.fbx` (binary and ASCII, any version) | ✅ | ✅ meshes, materials, vertex colours, embedded textures |
 | `.glb`, `.gltf` | ✅ | ✅ meshes, colours, textures |
-| `.obj`, `.stl`, `.ply`, `.dae`, `.abc` | macOS's own | ✅ in the Tumble window |
+| `.obj`, `.stl`, `.ply`, `.dae`, `.abc` | macOS's own (Tumble's on Windows, except `.dae`, `.abc`) | ✅ in the Tumble window |
 
 Textures saved next to a `.fbx` or `.gltf` file, rather than inside it, don't show in Finder:
 Quick Look only lets Tumble read the file you selected. The Tumble window shows them.
@@ -42,7 +52,8 @@ Quick Look only lets Tumble read the file you selected. The Tumble window shows 
 ## Roadmap
 
 - [x] `.fbx` support
-- [ ] **Windows**: thumbnails in Explorer and the preview pane, with the same formats
+- [x] **Windows**: thumbnails in Explorer
+- [ ] Windows: a 3D preview in Explorer's preview pane, and a real installer
 - [ ] Linux thumbnailers
 - [ ] Homebrew cask
 
@@ -66,6 +77,20 @@ bash scripts/test_mac.sh                   # renders every sample and fixture
 /Applications/Tumble.app/Contents/MacOS/Tumble --render samples/crate.glb crate.png 512
 ```
 
+### Windows
+
+The Windows version is in Rust, in `windows/`: you need [Rust](https://rustup.rs) and the Visual Studio C++ build tools.
+
+```powershell
+cd windows
+cargo build --release
+scripts\test.ps1                                           # renders, registers, asks Explorer
+target\release\tumble.exe render ..\samples\crate.glb crate.png 512
+```
+
+Every push builds and tests it on GitHub's Windows machines (`.github/workflows/windows.yml`):
+the ready zip and the pictures it drew are attached to each run.
+
 ### How it works
 
 - `mac/Sources/Core/BlendThumbnail.swift` walks the blocks at the start of a `.blend` file until it finds
@@ -74,6 +99,9 @@ bash scripts/test_mac.sh                   # renders every sample and fixture
 - `mac/Sources/Core/FBXLoader.swift` reads FBX files with [ufbx](https://github.com/ufbx/ufbx),
   through the small C bridge in `mac/Vendor/fbx`.
 - `mac/Sources/Thumbnail` and `mac/Sources/Preview` are the two Quick Look extensions.
+- `windows/crates/core` reads the same files (the `.blend` reader is a port, ufbx is shared) and draws them
+  with a small software renderer: no GPU, so it works inside Explorer's thumbnail process.
+- `windows/crates/shell` is the Explorer extension, an `IThumbnailProvider` COM DLL registered per user.
 
 ## Brand
 
@@ -83,7 +111,7 @@ The blueprint look, its colours and type are in [`docs/brand`](docs/brand/COLORS
 ## Contributing
 
 Issues and pull requests are welcome, especially `.blend` or `.glb` files that don't show,
-and help with the Windows version.
+on either system.
 
 ## License
 
