@@ -42,17 +42,16 @@ if ($env:CI) {
 `$ErrorActionPreference = 'Continue'
 function Note(`$text) { Add-Content -Encoding utf8 -Path '$log' -Value `$text }
 Note ("who " + (whoami) + " " + ((whoami /groups | Select-String 'Mandatory Label') -replace '\s+', ' '))
-`$dll = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\Tumble\tumble_shell.dll'
-New-Item -ItemType Directory -Force (Split-Path `$dll) | Out-Null
-Note "dll `$dll"
-try { Copy-Item '$bin\tumble_shell.dll' `$dll -ErrorAction Stop; Note "copied `$(Test-Path `$dll)" } catch { Note "copy failed: `$_" }
-`$reg = Start-Process regsvr32.exe -ArgumentList '/s', "``"`$dll``"" -Wait -PassThru
-Note "regsvr32 `$(`$reg.ExitCode)"
-if (`$reg.ExitCode -ne 0) {
-  Add-Type -Namespace W -Name K -MemberDefinition '[DllImport("kernel32", SetLastError=true, CharSet=CharSet.Unicode)] public static extern IntPtr LoadLibraryW(string p);'
-  `$h = [W.K]::LoadLibraryW(`$dll)
-  Note "LoadLibrary `$h error `$([Runtime.InteropServices.Marshal]::GetLastWin32Error())"
-}
+# Start-Process -Credential keeps the admin's environment: give the account its own folders back.
+`$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+`$home = (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\`$sid").ProfileImagePath
+`$env:USERPROFILE = `$home; `$env:LOCALAPPDATA = "`$home\AppData\Local"; `$env:APPDATA = "`$home\AppData\Roaming"
+Note "home `$home"
+# The same install.ps1 users run, from the same files as in the zip.
+`$said = & '$out\pack\install.ps1' 2>&1 | Out-String
+Note "install: `$(`$said.Trim())"
+`$dll = "`$home\AppData\Local\Programs\Tumble\tumble_shell.dll"
+Note "installed `$(Test-Path `$dll)"
 Note ("registered " + (Test-Path 'HKCU:\Software\Classes\CLSID\{5F2D8A10-6B3C-4E7A-9C41-0D7E2B9A6F02}\InprocServer32'))
 foreach (`$f in Get-Content '$list') {
   `$name = Split-Path `$f -Leaf
@@ -61,6 +60,8 @@ foreach (`$f in Get-Content '$list') {
 }
 Note 'DONE'
 "@ | Set-Content -Encoding utf8 $check
+  New-Item -ItemType Directory -Force "$out\pack" | Out-Null
+  Copy-Item "$bin\tumble_shell.dll", "$bin\tumble.exe", "$PSScriptRoot\install.ps1", "$PSScriptRoot\uninstall.ps1" "$out\pack"
   $password = ConvertTo-SecureString ("Tb-" + [guid]::NewGuid().ToString('N') + "!a1") -AsPlainText -Force
   New-LocalUser -Name tumbletest -Password $password -AccountNeverExpires | Out-Null
   & icacls.exe "$root" /grant "tumbletest:(OI)(CI)RX" /T /Q | Out-Null
