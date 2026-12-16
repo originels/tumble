@@ -6,19 +6,20 @@ import simd
 
 /// The file kinds peek3d understands, by extension.
 enum ModelKind {
-    case blend, gltf, sceneKit, modelIO
+    case blend, gltf, fbx, sceneKit, modelIO
 
     init?(url: URL) {
         switch url.pathExtension.lowercased() {
         case "blend": self = .blend
         case "glb", "gltf": self = .gltf
+        case "fbx": self = .fbx
         case "usdz", "usd", "usda", "usdc", "dae", "abc", "scn": self = .sceneKit
         case "obj", "stl", "ply": self = .modelIO
         default: return nil
         }
     }
 
-    static let extensions = ["blend", "glb", "gltf", "obj", "stl", "ply", "usdz", "usd", "usda", "usdc", "dae", "abc"]
+    static let extensions = ["blend", "fbx", "glb", "gltf", "obj", "stl", "ply", "usdz", "usd", "usda", "usdc", "dae", "abc"]
 }
 
 /// What a file holds, ready to look at: a 3D scene, or for .blend files the picture Blender saved.
@@ -38,6 +39,8 @@ enum ModelContent {
             return .picture(try BlendThumbnail.image(at: url))
         case .gltf:
             loaded = try GLTFLoader.scene(at: url)
+        case .fbx:
+            loaded = try FBXLoader.scene(at: url)
         case .sceneKit:
             loaded = try SCNScene(url: url, options: [.checkConsistency: false, .convertToYUp: true])
         case .modelIO:

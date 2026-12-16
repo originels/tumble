@@ -16,9 +16,12 @@ ARCHS=(arm64 x86_64)
 rm -rf "$BUILD"
 mkdir -p "$BUILD/obj"
 
-# The vendored zstd decoder, for zstd-compressed .blend files.
+# The vendored zstd decoder, for zstd-compressed .blend files,
+# ufbx and its small bridge, for .fbx files.
 for arch in "${ARCHS[@]}"; do
   clang -c -O2 -target "$arch-apple-macos$MIN_OS" "$MAC/Vendor/zstd/zstddeclib.c" -o "$BUILD/obj/zstd-$arch.o"
+  clang -c -O2 -target "$arch-apple-macos$MIN_OS" "$MAC/Vendor/ufbx/ufbx.c" -o "$BUILD/obj/ufbx-$arch.o"
+  clang -c -O2 -target "$arch-apple-macos$MIN_OS" "$MAC/Vendor/fbx/peek3d_fbx.c" -o "$BUILD/obj/fbx-$arch.o"
 done
 
 CORE=("$MAC"/Sources/Core/*.swift)
@@ -30,7 +33,9 @@ build() {
   for arch in "${ARCHS[@]}"; do
     swiftc -O -whole-module-optimization -parse-as-library -swift-version 5 \
       -target "$arch-apple-macos$MIN_OS" -module-name "Peek3D$name" \
-      "${CORE[@]}" "$MAC/Sources/$name"/*.swift "$BUILD/obj/zstd-$arch.o" \
+      -import-objc-header "$MAC/Vendor/bridge.h" \
+      "${CORE[@]}" "$MAC/Sources/$name"/*.swift \
+      "$BUILD/obj/zstd-$arch.o" "$BUILD/obj/ufbx-$arch.o" "$BUILD/obj/fbx-$arch.o" \
       -framework AppKit -framework SceneKit -framework ModelIO -framework Metal \
       -framework QuickLookThumbnailing -framework Quartz \
       "$@" -o "$BUILD/obj/$name-$arch"

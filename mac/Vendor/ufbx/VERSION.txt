@@ -1,0 +1,1 @@
+ufbx 0.25.0, https://github.com/ufbx/ufbx at commit 29903ab (2026-12-13). Unmodified.

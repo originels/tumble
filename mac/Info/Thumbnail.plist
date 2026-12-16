@@ -21,6 +21,8 @@
 			<key>QLSupportedContentTypes</key>
 			<array>
 				<string>org.blenderfoundation.blender.file</string>
+				<string>com.autodesk.mac.fbx</string>
+				<string>com.autodesk.fbx</string>
 				<string>org.khronos.glb</string>
 				<string>org.khronos.gltf</string>
 				<string>public.geometry-definition-format</string>

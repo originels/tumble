@@ -3,7 +3,7 @@
 # Peek3D
 
 **See your 3D files without opening them.**
-Real thumbnails in Finder, and a 3D preview on the space bar, for `.blend`, `.glb` and `.gltf`.
+Real thumbnails in Finder, and a 3D preview on the space bar, for `.blend`, `.fbx`, `.glb` and `.gltf`.
 Free and open source.
 
 <img src="docs/thumbnails.png" alt="Peek3D thumbnails for glb, gltf, stl and ply files" width="820">
@@ -15,7 +15,7 @@ Free and open source.
 A folder of 3D files is a wall of grey icons. You open each one in Blender to find the one you want.
 Peek3D fixes that:
 
-- **Finder thumbnails.** Every `.blend`, `.glb` and `.gltf` file shows what it holds.
+- **Finder thumbnails.** Every `.blend`, `.fbx`, `.glb` and `.gltf` file shows what it holds.
 - **Space bar preview.** Select a file and press space: the model turns slowly in 3D. Drag to rotate it, scroll to zoom.
 - **Blender files without Blender.** Peek3D reads the preview picture Blender saves inside every `.blend` file:
   plain, gzip or zstd, from Blender 2.5 up to Blender 5.
@@ -33,16 +33,16 @@ If old grey icons stay, choose **Peek3D ▸ Refresh Finder thumbnails** (⌘R).
 | Format | Thumbnail | 3D preview |
 |---|---|---|
 | `.blend` (Blender) | ✅ the picture Blender saved | ✅ that picture, large |
+| `.fbx` (binary and ASCII, any version) | ✅ | ✅ meshes, materials, vertex colours, embedded textures |
 | `.glb`, `.gltf` | ✅ | ✅ meshes, colours, textures |
 | `.obj`, `.stl`, `.ply`, `.dae`, `.abc` | macOS's own | ✅ in the Peek3D window |
-| `.fbx` | planned | planned |
 
-`.gltf` files whose textures or buffers live in separate files show without them in Finder:
-Quick Look only lets Peek3D read the file you selected.
+Textures saved next to a `.fbx` or `.gltf` file, rather than inside it, don't show in Finder:
+Quick Look only lets Peek3D read the file you selected. The Peek3D window shows them.
 
 ## Roadmap
 
-- [ ] `.fbx` support
+- [x] `.fbx` support
 - [ ] **Windows**: thumbnails in Explorer and the preview pane, with the same formats
 - [ ] Linux thumbnailers
 - [ ] Homebrew cask
@@ -62,6 +62,7 @@ Try it on the sample models:
 
 ```bash
 python3 scripts/make_samples.py            # writes samples/ and tests/fixtures/
+bash scripts/test_mac.sh                   # renders every sample and fixture
 /Applications/Peek3D.app/Contents/MacOS/Peek3D --render samples/crate.glb crate.png 512
 ```
 
@@ -70,6 +71,8 @@ python3 scripts/make_samples.py            # writes samples/ and tests/fixtures/
 - `mac/Sources/Core/BlendThumbnail.swift` walks the blocks at the start of a `.blend` file until it finds
   the `TEST` block, Blender's own thumbnail, and decompresses only what it needs.
 - `mac/Sources/Core/GLTFLoader.swift` is a small glTF 2.0 reader built on SceneKit.
+- `mac/Sources/Core/FBXLoader.swift` reads FBX files with [ufbx](https://github.com/ufbx/ufbx),
+  through the small C bridge in `mac/Vendor/fbx`.
 - `mac/Sources/Thumbnail` and `mac/Sources/Preview` are the two Quick Look extensions.
 
 ## Contributing
@@ -79,4 +82,5 @@ and help with the Windows version.
 
 ## License
 
-[MIT](LICENSE). The zstd decoder in `mac/Vendor/zstd` is under its own BSD license.
+[MIT](LICENSE). Bundled libraries keep their own licenses: [ufbx](https://github.com/ufbx/ufbx) (MIT or public domain)
+in `mac/Vendor/ufbx`, and the zstd decoder (BSD) in `mac/Vendor/zstd`.
