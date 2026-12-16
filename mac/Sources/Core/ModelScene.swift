@@ -4,7 +4,7 @@ import SceneKit
 import SceneKit.ModelIO
 import simd
 
-/// The file kinds peek3d understands, by extension.
+/// The file kinds tumble understands, by extension.
 enum ModelKind {
     case blend, gltf, fbx, sceneKit, modelIO
 

@@ -10,12 +10,12 @@ enum FBXLoader {
     static let maxTriangles: UInt64 = 4_000_000
 
     static func scene(at url: URL) throws -> SCNScene {
-        var model = peek3d_fbx_model()
+        var model = tumble_fbx_model()
         var error = [CChar](repeating: 0, count: 256)
         let status = url.withUnsafeFileSystemRepresentation { path in
-            peek3d_fbx_load(path, maxTriangles, &model, &error, error.count)
+            tumble_fbx_load(path, maxTriangles, &model, &error, error.count)
         }
-        defer { peek3d_fbx_free(&model) }
+        defer { tumble_fbx_free(&model) }
         guard status == 0 else { throw Failure(description: String(cString: error)) }
 
         let scene = SCNScene()
@@ -56,7 +56,7 @@ enum FBXLoader {
         return false
     }
 
-    private static func material(_ part: peek3d_fbx_part, folder: URL, cache: inout [String: NSImage]) -> SCNMaterial {
+    private static func material(_ part: tumble_fbx_part, folder: URL, cache: inout [String: NSImage]) -> SCNMaterial {
         let m = SCNMaterial()
         m.lightingModel = .physicallyBased
         let c = part.base_color
@@ -76,7 +76,7 @@ enum FBXLoader {
     }
 
     /// The embedded picture, else the file the FBX points to, else one with that name next to the FBX.
-    private static func picture(_ part: peek3d_fbx_part, folder: URL, cache: inout [String: NSImage]) -> NSImage? {
+    private static func picture(_ part: tumble_fbx_part, folder: URL, cache: inout [String: NSImage]) -> NSImage? {
         if let bytes = part.texture, part.texture_size > 0 {
             let key = "embedded:\(UInt(bitPattern: bytes))"
             if let cached = cache[key] { return cached }

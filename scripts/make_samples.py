@@ -122,7 +122,7 @@ def badge(x, y, size=128):
 
 def write_obj(path, verts, normals, tris):
     with open(path, "w") as f:
-        f.write("# torus knot, written by peek3d/scripts/make_samples.py\n")
+        f.write("# torus knot, written by tumble/scripts/make_samples.py\n")
         f.writelines(f"v {x:.5f} {y:.5f} {z:.5f}\n" for x, y, z in verts)
         f.writelines(f"vn {x:.5f} {y:.5f} {z:.5f}\n" for x, y, z in normals)
         f.writelines(f"f {a+1}//{a+1} {b+1}//{b+1} {c+1}//{c+1}\n" for a, b, c in tris)
@@ -130,7 +130,7 @@ def write_obj(path, verts, normals, tris):
 
 def write_stl(path, verts, tris):
     with open(path, "wb") as f:
-        f.write(b"peek3d sample".ljust(80, b"\0") + struct.pack("<I", len(tris)))
+        f.write(b"tumble sample".ljust(80, b"\0") + struct.pack("<I", len(tris)))
         for a, b, c in tris:
             f.write(struct.pack("<3f", 0, 0, 0))
             for v in (a, b, c):
@@ -178,7 +178,7 @@ def gltf(verts, normals, tris, uvs=None, image=None, color=(1, 1, 1, 1), metalli
         attributes["TEXCOORD_0"] = accessor([c for uv in uvs for c in uv], "VEC2", 5126, len(uvs))
     indices = accessor([i for t in tris for i in t], "SCALAR", 5125, len(tris) * 3)
     pbr = {"baseColorFactor": list(color), "metallicFactor": metallic, "roughnessFactor": roughness}
-    doc = {"asset": {"version": "2.0", "generator": "peek3d make_samples.py"},
+    doc = {"asset": {"version": "2.0", "generator": "tumble make_samples.py"},
            "scene": 0, "scenes": [{"nodes": [0]}],
            "nodes": [{"mesh": 0, "rotation": [0.0, 0.3826834, 0.0, 0.9238795]}],
            "meshes": [{"primitives": [{"attributes": attributes, "indices": indices, "material": 0}]}],
@@ -227,7 +227,7 @@ def main():
     os.makedirs(FIXTURES, exist_ok=True)
     verts, normals, tris = torus_knot()
     write_obj(os.path.join(SAMPLES, "torus-knot.obj"), verts, normals, tris)
-    # STL is Z-up: turn the knot so it stands the same way after Peek3D turns it back.
+    # STL is Z-up: turn the knot so it stands the same way after Tumble turns it back.
     write_stl(os.path.join(SAMPLES, "torus-knot.stl"), [(x, -z, y) for x, y, z in verts], tris)
     pv, pt = pebble()
     write_ply(os.path.join(SAMPLES, "pebble.ply"), pv, pt)

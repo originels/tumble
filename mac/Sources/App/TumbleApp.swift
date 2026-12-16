@@ -8,7 +8,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var window: NSWindow!
 
     static func main() {
-        // Peek3D --render <model> <out.png> [size]: the thumbnail Finder would show, for tests and scripts.
+        // Tumble --render <model> <out.png> [size]: the thumbnail Finder would show, for tests and scripts.
         let args = CommandLine.arguments
         if args.count >= 4, args[1] == "--render" {
             exit(renderCommand(model: URL(fileURLWithPath: args[2]), out: URL(fileURLWithPath: args[3]),
@@ -26,7 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let content = DropView(frame: NSRect(x: 0, y: 0, width: 720, height: 520))
         window = NSWindow(contentRect: content.frame, styleMask: [.titled, .closable, .miniaturizable, .resizable],
                           backing: .buffered, defer: false)
-        window.title = "Peek3D"
+        window.title = "Tumble"
         window.titlebarAppearsTransparent = true
         window.backgroundColor = .black
         window.appearance = NSAppearance(named: .darkAqua)
@@ -50,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let appMenu = NSMenu()
         appMenu.addItem(withTitle: "Refresh Finder thumbnails", action: #selector(refreshThumbnails), keyEquivalent: "r")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Quit Peek3D", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Quit Tumble", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
         NSApp.mainMenu = main
     }
@@ -64,7 +64,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
-/// Explains what Peek3D does, and shows any model dropped on it.
+/// Explains what Tumble does, and shows any model dropped on it.
 final class DropView: NSView {
     private let model = ModelView(frame: .zero)
     private let intro = NSStackView()
@@ -75,13 +75,13 @@ final class DropView: NSView {
         layer?.backgroundColor = NSColor.black.cgColor
         registerForDraggedTypes([.fileURL])
 
-        let title = NSTextField(labelWithString: "Peek3D is on")
+        let title = NSTextField(labelWithString: "Tumble is on")
         title.font = .systemFont(ofSize: 26, weight: .semibold)
         title.textColor = .white
         let body = NSTextField(wrappingLabelWithString:
             "Finder now shows real thumbnails for your 3D files, and the space bar opens a 3D preview you can turn.\n\n" +
             ModelKind.extensions.map { "." + $0 }.joined(separator: "  ") +
-            "\n\nDrop a model here to look at it. You can close this window: Peek3D keeps working.")
+            "\n\nDrop a model here to look at it. You can close this window: Tumble keeps working.")
         body.font = .systemFont(ofSize: 13)
         body.textColor = NSColor(white: 1, alpha: 0.6)
         body.alignment = .center

@@ -1,32 +1,32 @@
 <div align="center">
 
-# Peek3D
+# Tumble
 
 **See your 3D files without opening them.**
 Real thumbnails in Finder, and a 3D preview on the space bar, for `.blend`, `.fbx`, `.glb` and `.gltf`.
 Free and open source.
 
-<img src="docs/thumbnails.png" alt="Peek3D thumbnails for glb, gltf, stl and ply files" width="820">
+<img src="docs/thumbnails.png" alt="Tumble thumbnails for glb, gltf, stl and ply files" width="820">
 
 </div>
 
 ---
 
 A folder of 3D files is a wall of grey icons. You open each one in Blender to find the one you want.
-Peek3D fixes that:
+Tumble fixes that:
 
 - **Finder thumbnails.** Every `.blend`, `.fbx`, `.glb` and `.gltf` file shows what it holds.
 - **Space bar preview.** Select a file and press space: the model turns slowly in 3D. Drag to rotate it, scroll to zoom.
-- **Blender files without Blender.** Peek3D reads the preview picture Blender saves inside every `.blend` file:
+- **Blender files without Blender.** Tumble reads the preview picture Blender saves inside every `.blend` file:
   plain, gzip or zstd, from Blender 2.5 up to Blender 5.
 - **Nothing leaves your Mac.** No account, no network, no tracking.
 
 ## Install
 
-1. Download `Peek3D.dmg` from [Releases](../../releases) and drag **Peek3D** to Applications.
-2. Open Peek3D once. That's it: you can close it, Finder keeps using it.
+1. Download `Tumble.dmg` from [Releases](../../releases) and drag **Tumble** to Applications.
+2. Open Tumble once. That's it: you can close it, Finder keeps using it.
 
-If old grey icons stay, choose **Peek3D ▸ Refresh Finder thumbnails** (⌘R).
+If old grey icons stay, choose **Tumble ▸ Refresh Finder thumbnails** (⌘R).
 
 ## Formats
 
@@ -35,10 +35,10 @@ If old grey icons stay, choose **Peek3D ▸ Refresh Finder thumbnails** (⌘R).
 | `.blend` (Blender) | ✅ the picture Blender saved | ✅ that picture, large |
 | `.fbx` (binary and ASCII, any version) | ✅ | ✅ meshes, materials, vertex colours, embedded textures |
 | `.glb`, `.gltf` | ✅ | ✅ meshes, colours, textures |
-| `.obj`, `.stl`, `.ply`, `.dae`, `.abc` | macOS's own | ✅ in the Peek3D window |
+| `.obj`, `.stl`, `.ply`, `.dae`, `.abc` | macOS's own | ✅ in the Tumble window |
 
 Textures saved next to a `.fbx` or `.gltf` file, rather than inside it, don't show in Finder:
-Quick Look only lets Peek3D read the file you selected. The Peek3D window shows them.
+Quick Look only lets Tumble read the file you selected. The Tumble window shows them.
 
 ## Roadmap
 
@@ -55,7 +55,7 @@ You need macOS 13 or later and the Xcode command line tools (`xcode-select --ins
 bash scripts/build_mac.sh --install
 ```
 
-This builds `Peek3D.app` with its two Quick Look extensions, copies it to `/Applications` and registers it.
+This builds `Tumble.app` with its two Quick Look extensions, copies it to `/Applications` and registers it.
 Without a Developer ID certificate the app is signed ad hoc, which is fine on the Mac that built it.
 
 Try it on the sample models:
@@ -63,7 +63,7 @@ Try it on the sample models:
 ```bash
 python3 scripts/make_samples.py            # writes samples/ and tests/fixtures/
 bash scripts/test_mac.sh                   # renders every sample and fixture
-/Applications/Peek3D.app/Contents/MacOS/Peek3D --render samples/crate.glb crate.png 512
+/Applications/Tumble.app/Contents/MacOS/Tumble --render samples/crate.glb crate.png 512
 ```
 
 ### How it works

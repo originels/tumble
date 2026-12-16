@@ -3,10 +3,10 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key><string>en</string>
-	<key>CFBundleExecutable</key><string>Peek3DPreview</string>
-	<key>CFBundleIdentifier</key><string>io.github.originels.peek3d.preview</string>
-	<key>CFBundleName</key><string>Peek3D Preview</string>
-	<key>CFBundleDisplayName</key><string>Peek3D Preview</string>
+	<key>CFBundleExecutable</key><string>TumblePreview</string>
+	<key>CFBundleIdentifier</key><string>io.github.originels.tumble.preview</string>
+	<key>CFBundleName</key><string>Tumble Preview</string>
+	<key>CFBundleDisplayName</key><string>Tumble Preview</string>
 	<key>CFBundlePackageType</key><string>XPC!</string>
 	<key>CFBundleShortVersionString</key><string>__VERSION__</string>
 	<key>CFBundleVersion</key><string>__BUILD__</string>

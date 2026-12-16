@@ -1,5 +1,5 @@
-// FBX to flat triangle lists with ufbx. See peek3d_fbx.h.
-#include "peek3d_fbx.h"
+// FBX to flat triangle lists with ufbx. See tumble_fbx.h.
+#include "tumble_fbx.h"
 #include "../ufbx/ufbx.h"
 
 #include <stdlib.h>
@@ -17,7 +17,7 @@ static ufbx_texture *file_texture(ufbx_texture *texture) {
     return NULL;
 }
 
-static void describe_material(const ufbx_material *m, peek3d_fbx_part *part) {
+static void describe_material(const ufbx_material *m, tumble_fbx_part *part) {
     part->base_color[0] = part->base_color[1] = part->base_color[2] = 0.8f;
     part->base_color[3] = 1.0f;
     part->metalness = 0.0f;
@@ -50,7 +50,7 @@ static void describe_material(const ufbx_material *m, peek3d_fbx_part *part) {
     }
 }
 
-int peek3d_fbx_load(const char *path, uint64_t max_triangles, peek3d_fbx_model *out, char *error, size_t error_size) {
+int tumble_fbx_load(const char *path, uint64_t max_triangles, tumble_fbx_model *out, char *error, size_t error_size) {
     memset(out, 0, sizeof(*out));
     ufbx_load_opts opts = { 0 };
     opts.target_axes = ufbx_axes_right_handed_y_up;
@@ -74,7 +74,7 @@ int peek3d_fbx_load(const char *path, uint64_t max_triangles, peek3d_fbx_model *
         if (!node->mesh || !node->visible) continue;
         part_count += node->mesh->material_parts.count > 0 ? node->mesh->material_parts.count : 1;
     }
-    out->parts = calloc(part_count ? part_count : 1, sizeof(peek3d_fbx_part));
+    out->parts = calloc(part_count ? part_count : 1, sizeof(tumble_fbx_part));
     out->scene = scene;
     if (!out->parts) { ufbx_free_scene(scene); out->scene = NULL; return 1; }
 
@@ -102,7 +102,7 @@ int peek3d_fbx_load(const char *path, uint64_t max_triangles, peek3d_fbx_model *
             size_t triangles = mp ? mp->num_triangles : mesh->num_triangles;
             if (triangles == 0) continue;
 
-            peek3d_fbx_part *part = &out->parts[out->part_count];
+            tumble_fbx_part *part = &out->parts[out->part_count];
             const ufbx_material *material = NULL;
             if (mp && mp->index < node->materials.count) material = node->materials.data[mp->index];
             else if (mp && mp->index < mesh->materials.count) material = mesh->materials.data[mp->index];
@@ -157,7 +157,7 @@ int peek3d_fbx_load(const char *path, uint64_t max_triangles, peek3d_fbx_model *
     return 0;
 }
 
-void peek3d_fbx_free(peek3d_fbx_model *model) {
+void tumble_fbx_free(tumble_fbx_model *model) {
     if (!model) return;
     for (uint32_t i = 0; i < model->part_count; i++) {
         free(model->parts[i].positions);

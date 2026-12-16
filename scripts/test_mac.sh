@@ -3,7 +3,7 @@
 # Extra files or folders to try can be passed as arguments: bash scripts/test_mac.sh ~/Models
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BIN="$ROOT/mac/build/Peek3D.app/Contents/MacOS/Peek3D"
+BIN="$ROOT/mac/build/Tumble.app/Contents/MacOS/Tumble"
 OUT="$(mktemp -d)"
 [ -x "$BIN" ] || { echo "Build first: bash scripts/build_mac.sh"; exit 1; }
 
