@@ -42,9 +42,9 @@ if ($env:CI) {
 `$ErrorActionPreference = 'Continue'
 function Note(`$text) { Add-Content -Encoding utf8 -Path '$log' -Value `$text }
 Note ("who " + (whoami) + " " + ((whoami /groups | Select-String 'Mandatory Label') -replace '\s+', ' '))
-`$dll = Join-Path `$env:LOCALAPPDATA 'Programs\Tumble\tumble_shell.dll'
+`$dll = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\Tumble\tumble_shell.dll'
 New-Item -ItemType Directory -Force (Split-Path `$dll) | Out-Null
-Note "localappdata `$env:LOCALAPPDATA  dll `$dll"
+Note "dll `$dll"
 try { Copy-Item '$bin\tumble_shell.dll' `$dll -ErrorAction Stop; Note "copied `$(Test-Path `$dll)" } catch { Note "copy failed: `$_" }
 `$reg = Start-Process regsvr32.exe -ArgumentList '/s', "``"`$dll``"" -Wait -PassThru
 Note "regsvr32 `$(`$reg.ExitCode)"
