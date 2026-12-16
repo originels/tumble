@@ -29,11 +29,22 @@ Tumble fixes that:
 
 If old grey icons stay, choose **Tumble ▸ Refresh Finder thumbnails** (⌘R).
 
-### Windows 10 and 11
+**First launch.** Tumble isn't notarized by Apple yet, so the first time macOS says it can't check it.
+Open **System Settings ▸ Privacy & Security**, scroll down and click **Open Anyway** next to Tumble,
+then open it again. This is needed only once.
 
-1. Download `Tumble-windows.zip` from [Releases](../../releases) and unzip it.
+### Windows 10 and 11 (beta)
+
+1. Download `Tumble-windows.zip` from [Releases](../../releases).
+   Right-click it ▸ **Properties**, tick **Unblock** at the bottom if it's there, then unzip it.
 2. Right-click `install.ps1` ▸ **Run with PowerShell**. It installs for you only: no administrator rights.
+   If the window closes at once, run it from PowerShell instead:
+   `powershell -ExecutionPolicy Bypass -File .\install.ps1`
 3. Open a folder of models and pick **View ▸ Large icons**.
+
+The Windows version is new and checked on every change by an automatic test on Windows,
+not yet on many real PCs: if a file shows no thumbnail, please [open an issue](../../issues).
+Tumble isn't signed yet, so Windows or your antivirus may warn you about it the first time.
 
 `uninstall.ps1` removes it. Explorer thumbnails cover `.blend`, `.fbx`, `.glb`, `.gltf`, `.obj`, `.stl` and `.ply`.
 
