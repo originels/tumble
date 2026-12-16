@@ -44,13 +44,13 @@ function Note(`$text) { Add-Content -Encoding utf8 -Path '$log' -Value `$text }
 Note ("who " + (whoami) + " " + ((whoami /groups | Select-String 'Mandatory Label') -replace '\s+', ' '))
 # Start-Process -Credential keeps the admin's environment: give the account its own folders back.
 `$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-`$home = (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\`$sid").ProfileImagePath
-`$env:USERPROFILE = `$home; `$env:LOCALAPPDATA = "`$home\AppData\Local"; `$env:APPDATA = "`$home\AppData\Roaming"
-Note "home `$home"
+`$profileDir = (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\`$sid").ProfileImagePath
+`$env:USERPROFILE = `$profileDir; `$env:LOCALAPPDATA = "`$profileDir\AppData\Local"; `$env:APPDATA = "`$profileDir\AppData\Roaming"
+Note "home `$profileDir"
 # The same install.ps1 users run, from the same files as in the zip.
-`$said = & '$out\pack\install.ps1' 2>&1 | Out-String
-Note "install: `$(`$said.Trim())"
-`$dll = "`$home\AppData\Local\Programs\Tumble\tumble_shell.dll"
+try { `$said = & '$out\pack\install.ps1' 2>&1 | Out-String; Note "install: `$(`$said.Trim())" }
+catch { Note "FAIL  user     install.ps1 stopped: `$_" }
+`$dll = "`$profileDir\AppData\Local\Programs\Tumble\tumble_shell.dll"
 Note "installed `$(Test-Path `$dll)"
 Note ("registered " + (Test-Path 'HKCU:\Software\Classes\CLSID\{5F2D8A10-6B3C-4E7A-9C41-0D7E2B9A6F02}\InprocServer32'))
 foreach (`$f in Get-Content '$list') {
