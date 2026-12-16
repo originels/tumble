@@ -32,31 +32,42 @@ foreach ($f in $files) {
   if ($LASTEXITCODE -eq 0) { "ok    direct   $($f.Name)" } else { "FAIL  direct   $($f.Name)"; $failed++ }
 }
 # CI runners are administrators, and elevated processes don't see per-user COM classes.
-# So ask Explorer the way a normal user's Explorer does: from a process with a non-elevated token.
+# So check the real case on a throwaway standard account: it installs Tumble for itself and asks
+# Windows for thumbnails, exactly as a normal user's Explorer would.
 if ($env:CI) {
   $list = "$out\files.txt"; $log = "$out\peruser.log"; $check = "$out\peruser.ps1"
   $files | Where-Object { $_.Name -ne 'no-thumbnail.blend' } | ForEach-Object { $_.FullName } | Set-Content $list
   Remove-Item $log -ErrorAction SilentlyContinue
   @"
-`$level = (whoami /groups | Select-String 'Mandatory Label') -replace '\s+', ' '
-"level `$level" | Add-Content '$log'
+`$ErrorActionPreference = 'Continue'
+function Note(`$text) { Add-Content -Encoding utf8 -Path '$log' -Value `$text }
+Note ("who " + (whoami) + " " + ((whoami /groups | Select-String 'Mandatory Label') -replace '\s+', ' '))
+`$dll = Join-Path `$env:LOCALAPPDATA 'Programs\Tumble\tumble_shell.dll'
+New-Item -ItemType Directory -Force (Split-Path `$dll) | Out-Null
+Copy-Item '$bin\tumble_shell.dll' `$dll
+`$reg = Start-Process regsvr32.exe -ArgumentList '/s', "``"`$dll``"" -Wait -PassThru
+Note "regsvr32 `$(`$reg.ExitCode)"
 foreach (`$f in Get-Content '$list') {
   `$name = Split-Path `$f -Leaf
-  & '$bin\tumble.exe' explorer `$f "$out\explorer\user-`$name.png" 256 *>> '$log'
-  if (`$LASTEXITCODE -eq 0) { "ok    user     `$name" | Add-Content '$log' } else { "FAIL  user     `$name" | Add-Content '$log' }
+  `$said = & '$bin\tumble.exe' explorer `$f "$out\explorer\user-`$name.png" 256 2>&1 | Out-String
+  if (`$LASTEXITCODE -eq 0) { Note "ok    user     `$name" } else { Note "FAIL  user     `$name  `$(`$said.Trim())" }
 }
-'DONE' | Add-Content '$log'
-"@ | Set-Content $check
-  & runas.exe /trustlevel:0x20000 "powershell.exe -NoProfile -ExecutionPolicy Bypass -File $check"
-  $deadline = (Get-Date).AddSeconds(180)
-  while (-not ((Test-Path $log) -and (Select-String -Quiet -Path $log -Pattern '^DONE'))) {
-    if ((Get-Date) -gt $deadline) { "FAIL  user     (no answer from the non-elevated check)"; $failed++; break }
-    Start-Sleep 2
-  }
+Note 'DONE'
+"@ | Set-Content -Encoding utf8 $check
+  $password = ConvertTo-SecureString ("Tb-" + [guid]::NewGuid().ToString('N') + "!a1") -AsPlainText -Force
+  New-LocalUser -Name tumbletest -Password $password -AccountNeverExpires | Out-Null
+  & icacls.exe "$root" /grant "tumbletest:(OI)(CI)RX" /T /Q | Out-Null
+  & icacls.exe "$out" /grant "tumbletest:(OI)(CI)M" /T /Q | Out-Null
+  $credential = New-Object System.Management.Automation.PSCredential('tumbletest', $password)
+  try {
+    Start-Process pwsh.exe -Credential $credential -LoadUserProfile -Wait -WorkingDirectory $out `
+      -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $check
+  } catch { "FAIL  user     could not start a process as the standard user: $_"; $failed++ }
   if (Test-Path $log) {
     Get-Content $log
     $failed += @(Select-String -Path $log -Pattern '^FAIL').Count
-  }
+    if (-not (Select-String -Quiet -Path $log -Pattern '^DONE')) { "FAIL  user     check did not finish"; $failed++ }
+  } else { "FAIL  user     no log from the standard user"; $failed++ }
 }
 # The same through the machine-wide registration, which the elevated runner can see.
 if ($env:CI) {
