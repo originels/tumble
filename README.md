@@ -2,7 +2,9 @@
 
 <img src="docs/brand/banner.png" alt="Tumble: see your 3D files without opening them" width="860">
 
-Real thumbnails in Finder, and a 3D preview on the space bar, for `.blend`, `.fbx`, `.glb` and `.gltf`.
+**For Mac:** real thumbnails in Finder, and a 3D preview you spin with the space bar,
+for `.blend`, `.fbx`, `.glb` and `.gltf`.
+**Also on Windows (beta):** Explorer thumbnails, plus `.obj`, `.stl` and `.ply`.
 Free and open source. **[originels.github.io/tumble](https://originels.github.io/tumble)**
 
 <img src="docs/brand/finder.png" alt="Tumble thumbnails of a crate, a gold knot, a white knot and a pebble" width="860">
