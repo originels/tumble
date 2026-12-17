@@ -1,0 +1,43 @@
+name: Homebrew
+
+# When a release is published, point Casks/tumble.rb at its Tumble.dmg.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, for example v0.3.0 (empty: the latest release)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  cask:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Update the cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TAG" ]; then TAG=$(gh release view --json tagName --jq .tagName); fi
+          if [ "$(gh release view "$TAG" --json isPrerelease --jq .isPrerelease)" = "true" ]; then
+            echo "$TAG is a pre-release: the cask stays as it is."; exit 0
+          fi
+          version="${TAG#v}"
+          gh release download "$TAG" --pattern Tumble.dmg --dir "$RUNNER_TEMP"
+          sha=$(sha256sum "$RUNNER_TEMP/Tumble.dmg" | cut -d' ' -f1)
+          sed -i -E "s/^  version \".*\"/  version \"$version\"/; s/^  sha256 \".*\"/  sha256 \"$sha\"/" Casks/tumble.rb
+          grep -E '^  (version|sha256) ' Casks/tumble.rb
+          if git diff --quiet; then echo "The cask is already up to date."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Homebrew: Tumble $version"
+          git push origin HEAD:main

@@ -34,9 +34,9 @@ Tumble fixes that:
 Or with [Homebrew](https://brew.sh):
 
 ```sh
-brew tap originels/tap
-brew trust originels/tap   # Homebrew 7 and later ask you to trust a tap once
-brew install --cask originels/tap/tumble
+brew tap originels/tumble https://github.com/originels/tumble
+brew trust originels/tumble   # Homebrew 7 and later ask you to trust a tap once
+brew install --cask originels/tumble/tumble
 ```
 
 If old grey icons stay, choose **Tumble ▸ Refresh Finder thumbnails** (⌘R).
@@ -78,7 +78,7 @@ Quick Look only lets Tumble read the file you selected. The Tumble window shows 
 - [x] **Windows**: thumbnails in Explorer
 - [ ] Windows: a 3D preview in Explorer's preview pane, and a real installer
 - [ ] Linux thumbnailers
-- [ ] Homebrew cask
+- [x] Homebrew cask
 
 ## Build from source
 

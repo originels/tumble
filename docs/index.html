@@ -189,7 +189,7 @@
   .faq summary:hover { color: var(--yellow); }
   .faq details p { margin: 0 0 18px; color: #E4ECFF; }
   .brew { margin-top: 14px; font-family: var(--mono); font-size: 13px; color: var(--haze); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
-  .brew code { color: var(--line); background: rgba(6,26,71,.55); border: 1px solid rgba(255,255,255,.3); border-radius: 4px; padding: 4px 8px; user-select: all; }
+  .brew code { color: var(--line); background: rgba(6,26,71,.55); border: 1px solid rgba(255,255,255,.3); border-radius: 4px; padding: 6px 10px; user-select: all; line-height: 1.7; overflow-x: auto; max-width: 100%; }
 </style>
 </head>
 <body>
@@ -220,7 +220,7 @@
           <a class="button ghost" href="https://github.com/originels/tumble/releases/latest">Download for Windows</a>
         </div>
         <div class="formats">.blend &nbsp; .fbx &nbsp; .glb &nbsp; .gltf &nbsp;·&nbsp; Mac &amp; Windows</div>
-        <div class="brew"><span class="label">Homebrew</span> <code>brew install --cask originels/tap/tumble</code></div>
+        <div class="brew"><span class="label">Homebrew</span> <code>brew tap originels/tumble https://github.com/originels/tumble<br>brew trust originels/tumble<br>brew install --cask originels/tumble/tumble</code></div>
       </div>
       <div class="hero-mark">
         <img src="assets/mark.svg" alt="The Tumble mark: a wireframe cube with a yellow arc around it">
