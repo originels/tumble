@@ -21,6 +21,8 @@ Tumble fixes that:
 - **Blender files without Blender.** Tumble reads the preview picture Blender saves inside every `.blend` file:
   plain, gzip or zstd, from Blender 2.5 up to Blender 5.
 - **Nothing leaves your Mac.** No account, no network, no tracking.
+- **Windows too (beta).** Explorer thumbnails for `.blend`, `.fbx`, `.glb`, `.gltf`, `.obj`, `.stl` and `.ply`
+  on Windows 10 and 11, installed for your account only, no administrator rights.
 
 ## Install
 
@@ -120,6 +122,17 @@ the ready zip and the pictures it drew are attached to each run.
 
 The blueprint look, its colours and type are in [`docs/brand`](docs/brand/COLORS.md).
 `scripts/brand/make_brand.swift` draws the app icon, the Windows icon, the DMG window and these pictures.
+
+## Questions
+
+**How do I see `.blend` thumbnails in Finder or Windows Explorer?**
+Install Tumble. It reads the preview picture Blender saves inside each `.blend` file, so Blender doesn't need to be installed.
+
+**Can I preview an FBX or glTF model on a Mac without opening Blender?**
+Yes: select the file in Finder and press the space bar. Quick Look shows the model in 3D.
+
+**Does Tumble replace Blender's own thumbnailer on Windows?**
+Blender's thumbnailer only covers `.blend` files and comes with a Blender install. Tumble covers `.blend`, `.fbx`, `.glb`, `.gltf`, `.obj`, `.stl` and `.ply`, without Blender.
 
 ## Contributing
 

@@ -3,13 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tumble — see your 3D files without opening them</title>
-<meta name="description" content="Free, open-source Finder thumbnails and a 3D Quick Look preview for .blend, .fbx, .glb and .gltf files.">
+<title>Tumble — 3D file thumbnails for Finder and Windows Explorer (.blend, .fbx, .glb, .gltf)</title>
+<meta name="description" content="Free, open-source app that shows real thumbnails of .blend, .fbx, .glb and .gltf files in Mac Finder, with a 3D Quick Look preview on the space bar. Also on Windows: Explorer thumbnails for .blend, .fbx, .glb, .gltf, .obj, .stl and .ply.">
+<link rel="canonical" href="https://originels.github.io/tumble/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://originels.github.io/tumble/">
+<meta property="og:site_name" content="Tumble">
 <meta property="og:title" content="Tumble — see your 3D files without opening them">
-<meta property="og:description" content="Finder thumbnails and a 3D preview on the space bar for .blend, .fbx, .glb and .gltf. Free and open source.">
+<meta property="og:description" content="Finder thumbnails and a 3D preview on the space bar for .blend, .fbx, .glb and .gltf on Mac. Explorer thumbnails on Windows. Free and open source.">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:title" content="Tumble — see your 3D files without opening them">
+<meta name="twitter:description" content="Finder thumbnails and a 3D preview on the space bar for .blend, .fbx, .glb and .gltf. Free and open source.">
+<meta name="twitter:image" content="https://originels.github.io/tumble/assets/social.png">
 <meta property="og:image" content="https://originels.github.io/tumble/assets/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/icon-square-512.png">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tumble",
+  "url": "https://originels.github.io/tumble/",
+  "description": "Real thumbnails and a 3D Quick Look preview for .blend, .fbx, .glb and .gltf files in Mac Finder, and Explorer thumbnails on Windows.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "macOS 13 or later, Windows 10, Windows 11",
+  "softwareVersion": "0.3.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://github.com/originels/tumble/releases/latest",
+  "image": "https://originels.github.io/tumble/assets/social.png",
+  "author": {
+   "@type": "Person",
+   "name": "originels",
+   "url": "https://github.com/originels"
+  },
+  "sameAs": [
+   "https://github.com/originels/tumble"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "How do I see thumbnails of .blend files in Finder?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Install Tumble on your Mac and open it once. Finder then shows the preview picture Blender saves inside every .blend file, from Blender 2.5 to Blender 5, even when the file is compressed. Blender doesn't need to be installed."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "How do I see .blend file thumbnails in Windows Explorer?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Install Tumble for Windows 10 or 11. It adds a thumbnail provider to Explorer for .blend, .fbx, .glb, .gltf, .obj, .stl and .ply files. It installs for your account only, without administrator rights."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can I preview FBX or glTF files on a Mac without opening a 3D app?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. Select a .fbx, .glb or .gltf file in Finder and press the space bar: Quick Look shows the model in 3D. It turns slowly; drag to rotate it and scroll to zoom."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is Tumble free?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. Tumble is free and open source under the MIT license. There is no account, no paid version and no tracking."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Does Tumble send my files anywhere?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. Tumble works offline. It only reads the file you look at, draws its picture on your computer, and never connects to the network."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Which macOS and Windows versions does it need?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "macOS 13 Ventura or later, on Apple silicon or Intel Macs. Windows 10 or 11, 64-bit (the Windows version is a beta)."
+    }
+   }
+  ]
+ }
+]
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -87,6 +183,11 @@
     .files { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 18px; }
     .steps, .pair { grid-template-columns: minmax(0, 1fr); }
   }
+  .faq { display: grid; gap: 12px; max-width: 860px; }
+  .faq details { border: 1px solid rgba(255,255,255,.4); border-radius: 6px; background: rgba(6,26,71,.55); padding: 0 20px; }
+  .faq summary { cursor: pointer; padding: 16px 0; font-weight: 500; font-size: 17px; }
+  .faq summary:hover { color: var(--yellow); }
+  .faq details p { margin: 0 0 18px; color: #E4ECFF; }
 </style>
 </head>
 <body>
@@ -97,6 +198,7 @@
       <ul>
         <li><a href="#how">How it works</a></li>
         <li><a href="#formats">Formats</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="https://github.com/originels/tumble">GitHub</a></li>
       </ul>
     </nav>
@@ -153,19 +255,32 @@
       <h2 id="formats-title">Formats</h2>
       <div class="table-box">
         <table>
-          <thead><tr><th scope="col">Format</th><th scope="col">Finder thumbnail</th><th scope="col">Space bar preview</th></tr></thead>
+          <thead><tr><th scope="col">Format</th><th scope="col">Mac: Finder thumbnail</th><th scope="col">Mac: space bar preview</th><th scope="col">Windows Explorer thumbnail</th></tr></thead>
           <tbody>
-            <tr><td><code>.blend</code></td><td>The picture Blender saved in the file, from Blender 2.5 to 5</td><td>That picture, large</td></tr>
-            <tr><td><code>.fbx</code></td><td>Binary and ASCII, any version</td><td>Meshes, materials, vertex colours, embedded textures</td></tr>
-            <tr><td><code>.glb</code> <code>.gltf</code></td><td>Yes</td><td>Meshes, colours, textures</td></tr>
-            <tr><td><code>.obj</code> <code>.stl</code> <code>.ply</code></td><td>macOS's own</td><td>In the Tumble window</td></tr>
+            <tr><td><code>.blend</code></td><td>The picture Blender saved in the file, from Blender 2.5 to 5</td><td>That picture, large</td><td>Yes</td></tr>
+            <tr><td><code>.fbx</code></td><td>Binary and ASCII, any version</td><td>Meshes, materials, vertex colours, embedded textures</td><td>Yes</td></tr>
+            <tr><td><code>.glb</code> <code>.gltf</code></td><td>Yes</td><td>Meshes, colours, textures</td><td>Yes</td></tr>
+            <tr><td><code>.obj</code> <code>.stl</code> <code>.ply</code></td><td>macOS's own</td><td>In the Tumble window</td><td>Yes</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section aria-labelledby="why">
+    <section id="faq" aria-labelledby="faq-title">
       <div class="label">fig. 4</div>
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq">
+        <details><summary>How do I see thumbnails of .blend files in Finder?</summary><p>Install Tumble on your Mac and open it once. Finder then shows the preview picture Blender saves inside every .blend file, from Blender 2.5 to Blender 5, even when the file is compressed. Blender doesn&#x27;t need to be installed.</p></details>
+        <details><summary>How do I see .blend file thumbnails in Windows Explorer?</summary><p>Install Tumble for Windows 10 or 11. It adds a thumbnail provider to Explorer for .blend, .fbx, .glb, .gltf, .obj, .stl and .ply files. It installs for your account only, without administrator rights.</p></details>
+        <details><summary>Can I preview FBX or glTF files on a Mac without opening a 3D app?</summary><p>Yes. Select a .fbx, .glb or .gltf file in Finder and press the space bar: Quick Look shows the model in 3D. It turns slowly; drag to rotate it and scroll to zoom.</p></details>
+        <details><summary>Is Tumble free?</summary><p>Yes. Tumble is free and open source under the MIT license. There is no account, no paid version and no tracking.</p></details>
+        <details><summary>Does Tumble send my files anywhere?</summary><p>No. Tumble works offline. It only reads the file you look at, draws its picture on your computer, and never connects to the network.</p></details>
+        <details><summary>Which macOS and Windows versions does it need?</summary><p>macOS 13 Ventura or later, on Apple silicon or Intel Macs. Windows 10 or 11, 64-bit (the Windows version is a beta).</p></details>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <div class="label">fig. 5</div>
       <h2 id="why">Small, private, open.</h2>
       <div class="pair">
         <p><strong>Nothing leaves your Mac.</strong> No account, no network, no tracking. Tumble reads the file you look at, draws it, and that's all.</p>
