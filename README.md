@@ -31,6 +31,14 @@ Tumble fixes that:
 1. Download `Tumble.dmg` from [Releases](../../releases) and drag **Tumble** to Applications.
 2. Open Tumble once. That's it: you can close it, Finder keeps using it.
 
+Or with [Homebrew](https://brew.sh):
+
+```sh
+brew tap originels/tap
+brew trust originels/tap   # Homebrew 7 and later ask you to trust a tap once
+brew install --cask originels/tap/tumble
+```
+
 If old grey icons stay, choose **Tumble ▸ Refresh Finder thumbnails** (⌘R).
 
 **First launch.** Tumble isn't notarized by Apple yet, so the first time macOS says it can't check it.
